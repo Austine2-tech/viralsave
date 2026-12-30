@@ -16,23 +16,30 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [videoLink, setVideoLink] = useState("");
+  const [preview, setPreview] = useState(null);
 
-  const handleDownload = async () => {
+  const handleDownload = async (event) => {
+    event?.preventDefault();
     setMessage("");
     setVideoLink("");
+    setPreview(null);
 
     if (!url.trim()) {
       setMessage("Please paste a video link first.");
       return;
     }
 
-    if (!/^(https?:\/\/)?([a-z0-9-]+\.)*tiktok\.com(\/|$)/i.test(url.trim())) {
+    // Accept TikTok share text: pull the link out of the pasted words.
+    const shared = url.match(/https:\/\/[^\s"'<>]+/i)?.[0]?.replace(/[).,!?]+$/, "");
+    const candidate = shared || url.trim();
+
+    if (!/^(https?:\/\/)?([a-z0-9-]+\.)*tiktok\.com(\/|$)/i.test(candidate)) {
       setMessage("Please enter a valid TikTok link.");
       return;
     }
 
     // The server only accepts https links
-    const link = `https://${url.trim().replace(/^(https?:\/\/)?/i, "").split("#")[0]}`;
+    const link = `https://${candidate.replace(/^(https?:\/\/)?/i, "").split("#")[0]}`;
 
     setLoading(true);
 
@@ -60,6 +67,7 @@ function App() {
       }
 
       setVideoLink(data.downloadUrl);
+      setPreview({ thumbnail: data.thumbnail, title: data.title, author: data.author });
       setMessage("Your video is ready.");
 
     } catch (error) {
@@ -108,7 +116,7 @@ function App() {
           </p>
 
           {/* Download Card */}
-          <div className="download-card">
+          <form className="download-card" onSubmit={handleDownload}>
 
             <label htmlFor="video-url">
               Paste your video link
@@ -126,14 +134,14 @@ function App() {
                   setUrl(event.target.value);
                   setMessage("");
                   setVideoLink("");
+                  setPreview(null);
                 }}
               />
             </div>
 
             <button
-              type="button"
+              type="submit"
               className="download-btn"
-              onClick={handleDownload}
               disabled={loading}
             >
               {loading ? (
@@ -156,6 +164,14 @@ function App() {
               </p>
             )}
 
+            {preview?.thumbnail && (
+              <div className="preview">
+                <img src={preview.thumbnail} alt="" style={{ maxWidth: "100%", borderRadius: 12 }} />
+                {preview.title && <p>{preview.title}</p>}
+                {preview.author && <p>by {preview.author}</p>}
+              </div>
+            )}
+
             {videoLink && (
               <a
                 className="download-btn save-link"
@@ -173,7 +189,7 @@ function App() {
               permission to use.
             </p>
 
-          </div>
+          </form>
         </section>
 
         {/* Features */}

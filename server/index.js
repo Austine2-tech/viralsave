@@ -30,6 +30,9 @@ app.use(
     limit: 20,
     standardHeaders: "draft-8",
     legacyHeaders: false,
+    // Render polls /api/health; it must never be rate-limited or the
+    // service looks dead.
+    skip: (req) => req.path === "/health",
   })
 );
 
@@ -43,6 +46,13 @@ const ALLOWED_HOSTS = [
 ];
 
 // Validate submitted video links
+// TikTok share text looks like "Check out this video https://vt.tiktok.com/..."
+function extractMediaUrl(value) {
+  if (typeof value !== "string") return value;
+  const match = value.match(/https:\/\/[^\s"'<>]+/i);
+  return match ? match[0].replace(/[).,!?]+$/, "") : value.trim();
+}
+
 function validateMediaUrl(value) {
   try {
     if (typeof value !== "string" || value.length > 2048) {
@@ -98,11 +108,16 @@ async function downloadTikTok(url, res) {
     type: "video",
     downloadUrl: absolute(play),
     thumbnail: body.data.cover ? absolute(body.data.cover) : null,
+    title: body.data.title || null,
+    author: body.data.author?.nickname || body.data.author?.unique_id || null,
   };
 
   return res.json({
     success: true,
     downloadUrl: video.downloadUrl,
+    thumbnail: video.thumbnail,
+    title: video.title,
+    author: video.author,
     videos: [video],
     message: "Media is ready.",
   });
@@ -111,7 +126,7 @@ async function downloadTikTok(url, res) {
 // 2. TikTok download
 app.post("/api/download", async (req, res) => {
   try {
-    const { url } = req.body || {};
+    const url = extractMediaUrl(req.body?.url);
 
     if (!validateMediaUrl(url)) {
       return res.status(400).json({
