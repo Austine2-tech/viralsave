@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tik-tok-save.vercel.app/sitemap.xml
