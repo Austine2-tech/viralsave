@@ -1,4 +1,4 @@
-
+﻿
 import { useState } from "react";
 import {
   Download,
@@ -216,7 +216,7 @@ function App() {
       {/* Footer */}
       <footer>
         <p>
-          © 2026 ViralSave. All rights reserved.
+          Â© 2026 ViralSave. All rights reserved.
         </p>
 
         <p>
