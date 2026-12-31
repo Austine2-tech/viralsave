@@ -1,4 +1,4 @@
-﻿
+
 import { useState } from "react";
 import {
   Download,
@@ -15,24 +15,31 @@ function App() {
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
-  const [videoLink, setVideoLink] = useState("");
+  const [media, setMedia] = useState([]);
+  const [preview, setPreview] = useState(null);
 
-  const handleDownload = async () => {
+  const handleDownload = async (event) => {
+    event?.preventDefault();
     setMessage("");
-    setVideoLink("");
+    setMedia([]);
+    setPreview(null);
 
     if (!url.trim()) {
       setMessage("Please paste a video link first.");
       return;
     }
 
-    if (!/^(https?:\/\/)?([a-z0-9-]+\.)*tiktok\.com(\/|$)/i.test(url.trim())) {
+    // Accept TikTok share text: pull the link out of the pasted words.
+    const shared = url.match(/https:\/\/[^\s"'<>]+/i)?.[0]?.replace(/[).,!?]+$/, "");
+    const candidate = shared || url.trim();
+
+    if (!/^(https?:\/\/)?([a-z0-9-]+\.)*tiktok\.com(\/|$)/i.test(candidate)) {
       setMessage("Please enter a valid TikTok link.");
       return;
     }
 
     // The server only accepts https links
-    const link = `https://${url.trim().replace(/^(https?:\/\/)?/i, "").split("#")[0]}`;
+    const link = `https://${candidate.replace(/^(https?:\/\/)?/i, "").split("#")[0]}`;
 
     setLoading(true);
 
@@ -55,12 +62,22 @@ function App() {
         );
       }
 
-      if (!data.downloadUrl) {
+      const items = Array.isArray(data.media) && data.media.length
+        ? data.media
+        : data.downloadUrl
+          ? [{ type: "video", label: "Save video", downloadUrl: data.downloadUrl, filename: data.filename }]
+          : [];
+      if (!items.length) {
         throw new Error("No downloadable file was returned.");
       }
 
-      setVideoLink(data.downloadUrl);
-      setMessage("Your video is ready.");
+      setMedia(items);
+      setPreview({
+        thumbnail: data.thumbnail || data.videos?.[0]?.thumbnail,
+        title: data.title,
+        author: data.author,
+      });
+      setMessage("Your media is ready. Tap Save to download it.");
 
     } catch (error) {
       setMessage(error.message || "Something went wrong.");
@@ -108,7 +125,7 @@ function App() {
           </p>
 
           {/* Download Card */}
-          <div className="download-card">
+          <form className="download-card" onSubmit={handleDownload}>
 
             <label htmlFor="video-url">
               Paste your video link
@@ -119,21 +136,25 @@ function App() {
 
               <input
                 id="video-url"
-                type="url"
+                type="text"
+                inputMode="url"
+                autoComplete="off"
+                autoCapitalize="none"
+                spellCheck="false"
                 placeholder="https://vt.tiktok.com/..."
                 value={url}
                 onChange={(event) => {
                   setUrl(event.target.value);
                   setMessage("");
-                  setVideoLink("");
+                  setMedia([]);
+                  setPreview(null);
                 }}
               />
             </div>
 
             <button
-              type="button"
+              type="submit"
               className="download-btn"
-              onClick={handleDownload}
               disabled={loading}
             >
               {loading ? (
@@ -147,7 +168,7 @@ function App() {
 
               {loading
                 ? "Processing..."
-                : "Download Video"}
+                : "Get download links"}
             </button>
 
             {message && (
@@ -156,24 +177,32 @@ function App() {
               </p>
             )}
 
-            {videoLink && (
+            {preview?.thumbnail && (
+              <div className="preview">
+                <img src={preview.thumbnail} alt="" />
+                {preview.title && <p className="preview-title">{preview.title}</p>}
+                {preview.author && <p className="preview-author">by {preview.author}</p>}
+              </div>
+            )}
+
+            {media.map((item) => (
               <a
+                key={`${item.label}-${item.downloadUrl}`}
                 className="download-btn save-link"
-                href={videoLink}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={item.downloadUrl}
+                download={item.filename || true}
               >
                 <Download size={20} />
-                Save video
+                {item.label || "Save"}
               </a>
-            )}
+            ))}
 
             <p className="disclaimer">
               Only download content you own or have
               permission to use.
             </p>
 
-          </div>
+          </form>
         </section>
 
         {/* Features */}
@@ -216,7 +245,7 @@ function App() {
       {/* Footer */}
       <footer>
         <p>
-          Â© 2026 ViralSave. All rights reserved.
+          © 2026 ViralSave. All rights reserved.
         </p>
 
         <p>
