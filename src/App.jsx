@@ -1,4 +1,4 @@
-﻿
+
 import { useState } from "react";
 import {
   Download,
@@ -202,13 +202,37 @@ function App() {
           <div>
             <ShieldCheck size={24} />
 
-            <h3>Privacy Focused</h3>
+            <h3>No Sign-up</h3>
 
             <p>
-              No account needed for basic downloads.
+              No account or sign-up needed.
             </p>
           </div>
 
+        </section>
+
+        <section className="info">
+          <h2>How to download a TikTok video without a watermark</h2>
+          <ol>
+            <li>In TikTok, open the video, tap Share, then Copy link.</li>
+            <li>Paste the link into the box above and tap Download Video.</li>
+            <li>Tap Save video. If it opens in a player, use the menu to download it.</li>
+          </ol>
+
+          <h2>Questions</h2>
+          <h3>Is ViralSave free?</h3>
+          <p>Yes. You do not need an account or an app.</p>
+          <h3>Can I download private videos?</h3>
+          <p>No. Only public videos are supported.</p>
+          <h3>Can I reuse a video I download?</h3>
+          <p>Only if it is yours or the creator has given you permission.</p>
+
+          <h2>Privacy</h2>
+          <p>
+            The link you paste is sent to our server and to TikWM, a third-party
+            service, to find the video. The video file loads from a third-party
+            server, and our hosting provider may keep technical logs.
+          </p>
         </section>
 
       </main>
@@ -216,7 +240,7 @@ function App() {
       {/* Footer */}
       <footer>
         <p>
-          Â© 2026 ViralSave. All rights reserved.
+          &copy; 2026 ViralSave. All rights reserved.
         </p>
 
         <p>

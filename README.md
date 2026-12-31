@@ -11,8 +11,8 @@ Download TikTok videos. React (Vite) front end, Express back end. Videos come fr
 
 For development, run `npm run server` and `npm run dev` in two terminals and open http://localhost:5173.
 
-## Deploy on Render
+## Deploy
 
-New > Blueprint > choose this repository.
+Vercel builds and deploys `main` automatically. The API lives in `api/`.
 
 Only download content you own or have permission to use.
