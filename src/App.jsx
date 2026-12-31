@@ -272,7 +272,7 @@ function App() {
       {/* Footer */}
       <footer>
         <p>
-          &copy; 2026 ViralSave. All rights reserved.
+          Designed &amp; developed by Gaza Dev
         </p>
 
         <p>
