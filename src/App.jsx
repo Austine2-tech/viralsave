@@ -16,10 +16,12 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [videoLink, setVideoLink] = useState("");
+  const [hdLink, setHdLink] = useState("");
 
   const handleDownload = async () => {
     setMessage("");
     setVideoLink("");
+    setHdLink("");
 
     if (!url.trim()) {
       setMessage("Please paste a video link first.");
@@ -60,6 +62,7 @@ function App() {
       }
 
       setVideoLink(data.downloadUrl);
+      setHdLink(data.hdUrl || "");
       setMessage("Your video is ready.");
 
     } catch (error) {
@@ -126,6 +129,7 @@ function App() {
                   setUrl(event.target.value);
                   setMessage("");
                   setVideoLink("");
+                  setHdLink("");
                 }}
               />
             </div>
@@ -164,7 +168,19 @@ function App() {
                 rel="noopener noreferrer"
               >
                 <Download size={20} />
-                Save video
+                Save Standard quality
+              </a>
+            )}
+
+            {hdLink && (
+              <a
+                className="download-btn save-link"
+                href={hdLink}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Download size={20} />
+                Save HD quality
               </a>
             )}
 
@@ -216,7 +232,7 @@ function App() {
           <ol>
             <li>In TikTok, open the video, tap Share, then Copy link.</li>
             <li>Paste the link into the box above and tap Download Video.</li>
-            <li>Tap Save video. If it opens in a player, use the menu to download it.</li>
+            <li>Tap Save Standard quality, or Save HD quality if it is shown. If it opens in a player, use the menu to download it.</li>
           </ol>
 
           <h2>Questions</h2>

@@ -75,7 +75,7 @@ app.get("/api/health", (req, res) => {
 
 // Videos come from TikWM, which needs no API key
 async function downloadTikTok(url, res) {
-  const params = new URLSearchParams({ url });
+  const params = new URLSearchParams({ url, hd: "1" });
   const response = await fetch(`https://www.tikwm.com/api/?${params}`, {
     signal: AbortSignal.timeout(30000),
   });
@@ -103,6 +103,7 @@ async function downloadTikTok(url, res) {
   return res.json({
     success: true,
     downloadUrl: video.downloadUrl,
+    hdUrl: body.data.hdplay ? absolute(body.data.hdplay) : null,
     videos: [video],
     message: "Media is ready.",
   });
