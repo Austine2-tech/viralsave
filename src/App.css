@@ -216,3 +216,59 @@ footer {
 .save-link {
   text-decoration: none;
 }
+
+.preview {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.preview img {
+  display: block;
+  width: min(100%, 320px);
+  max-height: 420px;
+  object-fit: cover;
+  margin: 0 auto;
+  border-radius: 14px;
+}
+
+.preview-title {
+  margin: 12px 0 4px;
+  color: #f4f2ff;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.preview-author {
+  margin: 0;
+  color: #9693a7;
+  font-size: 13px;
+}
+
+.input-wrap input {
+  /* 16px stops iOS Safari zooming the page when the field is focused. */
+  font-size: 16px;
+}
+
+.download-btn {
+  min-height: 54px;
+  cursor: pointer;
+}
+
+@media (max-width: 420px) {
+  .navbar {
+    padding: 0 16px;
+  }
+
+  .nav-label {
+    display: none;
+  }
+
+  .hero {
+    padding: 48px 14px 48px;
+  }
+
+  .download-card {
+    padding: 18px 14px;
+  }
+}
