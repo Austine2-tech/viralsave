@@ -17,11 +17,13 @@ function App() {
   const [message, setMessage] = useState("");
   const [videoLink, setVideoLink] = useState("");
   const [hdLink, setHdLink] = useState("");
+  const [audioLink, setAudioLink] = useState("");
 
   const handleDownload = async () => {
     setMessage("");
     setVideoLink("");
     setHdLink("");
+    setAudioLink("");
 
     if (!url.trim()) {
       setMessage("Please paste a video link first.");
@@ -63,6 +65,7 @@ function App() {
 
       setVideoLink(data.downloadUrl);
       setHdLink(data.hdUrl || "");
+      setAudioLink(data.audioUrl || "");
       setMessage("Your video is ready.");
 
     } catch (error) {
@@ -130,6 +133,7 @@ function App() {
                   setMessage("");
                   setVideoLink("");
                   setHdLink("");
+                  setAudioLink("");
                 }}
               />
             </div>
@@ -181,6 +185,18 @@ function App() {
               >
                 <Download size={20} />
                 Save HD quality
+              </a>
+            )}
+
+            {audioLink && (
+              <a
+                className="download-btn save-link"
+                href={audioLink}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Download size={20} />
+                Save audio
               </a>
             )}
 

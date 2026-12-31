@@ -118,6 +118,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       success: true,
       downloadUrl: video.downloadUrl,
+      audioUrl: body.data.music ? absolute(body.data.music) : null,
       hdUrl: body.data.hdplay ? absolute(body.data.hdplay) : null,
       videos: [video],
       message: "Media is ready.",

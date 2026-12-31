@@ -103,6 +103,7 @@ async function downloadTikTok(url, res) {
   return res.json({
     success: true,
     downloadUrl: video.downloadUrl,
+    audioUrl: body.data.music ? absolute(body.data.music) : null,
     hdUrl: body.data.hdplay ? absolute(body.data.hdplay) : null,
     videos: [video],
     message: "Media is ready.",
